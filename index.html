@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Nordic Breeze Hotel i Visby på Gotland. Upplev havsutsikt, pool och personlig service nära innerstaden.">
+    <title>Nordic Breeze Hotel - Hem</title>
+    <!-- CSS reset -->
+    <link rel="stylesheet" href="https://unpkg.com/modern-css-reset/dist/reset.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Header / navigation -->
+    <header class="site-header">
+        <nav class="nav container">
+            <button class="nav-toggle" aria-label="Öppna meny" aria-expanded="false" aria-controls="primary-nav">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
+
+            <ul id="primary-nav" class="nav-links">
+                <li><a class="active" href="index.html">Hem</a></li>
+                <li><a href="boka.html">Boka</a></li>
+                <li><a href="kontakta.html">Kontakta</a></li>
+                <li><a href="hitta.html">Hitta</a></li>
+                <li><a href="matsedel.html">Matsedel</a></li>
+            </ul>
+
+            <div class="nav-logo">
+                <img src="img/nordic-breeze-logo.webp" alt="Nordic Breeze Hotel logo">
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <main class="container">
+        <!-- Intro -->
+        <div class="intro">
+            <article class="intro-text card">
+                <h1 id="intro-title">Välkommen till Nordic Breeze Hotel</h1>
+                <p>Välkommen till Nordic Breeze Hotel – en plats där nordisk elegans möter havets lugn på vackra
+                    Gotland.
+                    Här bor du med utsikt över Östersjön och vaknar till doften av frisk havsluft.</p>
+                <p>Vårt hotell ligger endast en kort promenad från Visby innerstad, med dess charmiga gränder,
+                    restauranger och kulturupplevelser.</p>
+                <p>Hos oss väntar en avkopplande miljö med stilren design, personlig service och en genuin gotländsk
+                    atmosfär.</p>
+            </article>
+
+            <figure class="intro-image card">
+                <img src="img/nordic-breeze-exterior.webp" alt="Pool och terrass vid Nordic Breeze Hotel">
+                <figcaption>Poolen vid hotell</figcaption>
+            </figure>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-bar">
+            <p><strong>Nordic Breeze Hotel</strong> | Strandgatan 12 · 621 57 Visby | 📞 0498-12 34 56 | ✉️
+                info@nordicbreeze.se</p>
+        </div>
+    </footer>
+
+    <!-- hamburgarmenyn -->
+    <script>
+        (function () {
+            const btn = document.querySelector('.nav-toggle');
+            const nav = document.getElementById('primary-nav');
+            if (!btn || !nav) return;
+
+            btn.addEventListener('click', () => {
+                const open = btn.getAttribute('aria-expanded') === 'true';
+                btn.setAttribute('aria-expanded', String(!open));
+                nav.classList.toggle('is-open');
+            });
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Kontakta Nordic Breeze Hotel i Visby. Skicka ett meddelande via formuläret eller ring oss på 0498-12 34 56.">
+    <title>Nordic Breeze Hotel - Kontakta</title>
+    <!-- CSS reset -->
+    <link rel="stylesheet" href="https://unpkg.com/modern-css-reset/dist/reset.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Header / navigation -->
+    <header class="site-header">
+        <nav class="nav container">
+            <button class="nav-toggle" aria-label="Öppna meny" aria-expanded="false" aria-controls="primary-nav">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
+
+            <ul id="primary-nav" class="nav-links">
+                <li><a href="index.html">Hem</a></li>
+                <li><a href="boka.html">Boka</a></li>
+                <li><a class="active" href="kontakta.html">Kontakta</a></li>
+                <li><a href="hitta.html">Hitta</a></li>
+                <li><a href="matsedel.html">Matsedel</a></li>
+            </ul>
+
+            <div class="nav-logo">
+                <img src="img/nordic-breeze-logo.webp" alt="Nordic Breeze Hotel logo">
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <main class="container">
+        <!-- Kontakt formulär i card -->
+        <article class="card form-card">
+            <h1>Kontakta</h1>
+
+            <form class="form-grid" action="#" method="post" novalidate>
+                <div class="form-field">
+                    <label for="fname">Förnamn</label>
+                    <input id="fname" name="fname" type="text" placeholder="Ditt förnamn..." autocomplete="given-name"
+                        required>
+                </div>
+
+                <div class="form-field">
+                    <label for="lname">Efternamn</label>
+                    <input id="lname" name="lname" type="text" placeholder="Ditt efternamn..."
+                        autocomplete="family-name" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="email">E-post</label>
+                    <input id="email" name="email" type="email" placeholder="Din e-post..." autocomplete="email"
+                        required>
+                </div>
+
+                <div class="form-field">
+                    <label for="tel">Telefon</label>
+                    <input id="tel" name="tel" type="tel" inputmode="tel" placeholder="Ditt telefonnummer..."
+                        autocomplete="tel">
+                </div>
+
+                <div class="form-field form-span">
+                    <label for="msg">Meddelande</label>
+                    <textarea id="msg" name="message" rows="6" placeholder="Meddelande..."></textarea>
+                </div>
+
+                <div class="form-actions form-span">
+                    <button class="btn" type="submit">Skicka</button>
+                </div>
+            </form>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-bar">
+            <p><strong>Nordic Breeze Hotel</strong> | Strandgatan 12 · 621 57 Visby | 📞 0498-12 34 56 | ✉️
+                info@nordicbreeze.se</p>
+        </div>
+    </footer>
+
+    <!-- hamburgarmenyn -->
+    <script>
+        (function () {
+            const btn = document.querySelector('.nav-toggle');
+            const nav = document.getElementById('primary-nav');
+            if (!btn || !nav) return;
+
+            btn.addEventListener('click', () => {
+                const open = btn.getAttribute('aria-expanded') === 'true';
+                btn.setAttribute('aria-expanded', String(!open));
+                nav.classList.toggle('is-open');
+            });
+        })();
+    </script>
+</body>
+
+</html>

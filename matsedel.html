@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Restaurangmeny för Nordic Breeze Hotel i Visby. Upptäck lokala gotländska rätter, förrätter, varmrätter och desserter.">
+    <title>Nordic Breeze Hotel - Matsedel</title>
+    <!-- CSS reset -->
+    <link rel="stylesheet" href="https://unpkg.com/modern-css-reset/dist/reset.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Header / navigation -->
+    <header class="site-header">
+        <nav class="nav container">
+            <button class="nav-toggle" aria-label="Öppna meny" aria-expanded="false" aria-controls="primary-nav">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
+
+            <ul id="primary-nav" class="nav-links">
+                <li><a href="index.html">Hem</a></li>
+                <li><a href="boka.html">Boka</a></li>
+                <li><a href="kontakta.html">Kontakta</a></li>
+                <li><a href="hitta.html">Hitta</a></li>
+                <li><a class="active" href="matsedel.html">Matsedel</a></li>
+            </ul>
+
+            <div class="nav-logo">
+                <img src="img/nordic-breeze-logo.webp" alt="Nordic Breeze Hotel logo">
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <main class="container">
+        <article class="card menu-simple">
+            <h1>Matsedel</h1>
+
+            <p>Välkommen till vår restaurang där vi serverar vällagade rätter med lokala råvaror från Gotland.
+                Nedan hittar du ett urval av våra populäraste rätter.</p>
+
+            <h2>Förrätter</h2>
+            <p>
+                Rödbetscarpaccio med chevre och valnötter – <strong>115 kr</strong><br>
+                Krämig soppa på jordärtskocka – <strong>105 kr</strong><br>
+                Toast Skagen på gotländskt bröd – <strong>145 kr</strong>
+            </p>
+
+            <h2>Varmrätter</h2>
+            <p>
+                Grillad lax med citronhollandaise och sparris – <strong>225 kr</strong><br>
+                Oxfilé med rödvinssky och potatisgratäng – <strong>295 kr</strong><br>
+                Svamprisotto med tryffelolja – <strong>195 kr</strong>
+            </p>
+
+            <h2>Efterrätter</h2>
+            <p>
+                Crème brûlée med vanilj – <strong>95 kr</strong><br>
+                Chokladfondant med bär – <strong>110 kr</strong><br>
+                Gotländsk saffranspannkaka – <strong>115 kr</strong>
+            </p>
+
+            <h2>Dryck</h2>
+            <p>
+                Läsk eller mineralvatten – <strong>35 kr</strong><br>
+                Husets öl/vin (glas) – <strong>85 kr</strong><br>
+                Kaffe eller te – <strong>35 kr</strong>
+            </p>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-bar">
+            <p><strong>Nordic Breeze Hotel</strong> | Strandgatan 12 · 621 57 Visby | 📞 0498-12 34 56 | ✉️
+                info@nordicbreeze.se</p>
+        </div>
+    </footer>
+
+    <!-- hamburgarmenyn -->
+    <script>
+        (function () {
+            const btn = document.querySelector('.nav-toggle');
+            const nav = document.getElementById('primary-nav');
+            if (!btn || !nav) return;
+
+            btn.addEventListener('click', () => {
+                const open = btn.getAttribute('aria-expanded') === 'true';
+                btn.setAttribute('aria-expanded', String(!open));
+                nav.classList.toggle('is-open');
+            });
+        })();
+    </script>
+</body>
+
+</html>

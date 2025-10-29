@@ -1,0 +1,360 @@
+:root {
+    /* Färger */
+    --c-bg: #FAF9F7;
+    --c-primary: #456E7E;
+    /* nav/footer + knappar */
+    --c-text: #2E3A3D;
+    /* bastext */
+    --c-white: #FFFFFF;
+
+    /* Layout */
+    --container: 1100px;
+    --radius: 14px;
+    --gap: 28px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, system-ui;
+    color: var(--c-text);
+    background: var(--c-bg);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+}
+
+h1,
+h2,
+h3 {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+main {
+    flex: 1;
+}
+
+main.container {
+    padding: 0 24px 100px;
+
+}
+
+/* trycker ner footern */
+
+p {
+    margin: 0 0 1em;
+}
+
+/* max-bredd */
+.container {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0px 100px;
+}
+
+/* Header / nav */
+.site-header {
+    padding: 20px 24px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--c-primary);
+    color: var(--c-white);
+    padding: 16px 32px;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .1);
+}
+
+/* Länkar i nav */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 36px;
+    margin: 0 auto;
+    padding: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.nav-links a {
+    color: var(--c-white);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.nav-links a.active {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+/* Logga till höger */
+.nav-logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.nav-logo img {
+    height: 56px;
+    width: auto;
+    background: #fff;
+    padding: 3px;
+    border: 1px solid rgba(0, 0, 0, .4);
+    border-radius: 6px;
+    display: block;
+}
+
+/* Intro */
+.intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap);
+    padding: 48px 0;
+    align-items: stretch;
+}
+
+/* Kort */
+.card {
+    background: #e8f1f3;
+    border-radius: var(--radius);
+    padding: 24px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 48px;
+
+}
+
+/* introt text */
+.intro-text h1,
+.intro-text h2 {
+    margin: 0 0 12px;
+    color: #fff;
+    background: var(--c-primary);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 20px;
+    text-align: center;
+}
+
+/* Bild */
+.intro-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid rgba(0, 0, 0, .15);
+    border-radius: 8px;
+}
+
+/* Bildtext */
+.intro-image figcaption {
+    margin-top: 12px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--c-primary);
+    padding: 6px 10px;
+    border-radius: 8px;
+    align-self: center;
+}
+
+/* Footer */
+.site-footer {
+    background: var(--c-primary);
+    padding: 12px 24px;
+}
+
+.footer-bar {
+    text-align: center;
+    color: var(--c-white);
+    font-size: 16px;
+    margin-top: 24px;
+}
+
+.footer-bar strong {
+    color: var(--c-white);
+}
+
+/* Hamburgarmeny */
+.nav-toggle {
+    display: none;
+    background: transparent;
+    border: 0;
+    padding: 8px;
+    margin-right: 8px;
+    border-radius: 8px;
+}
+
+.nav-toggle:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+.nav-toggle .bar {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: #fff;
+    margin: 5px 0;
+}
+
+/* Mobil */
+@media (max-width: 900px) {
+    .nav {
+        gap: 12px;
+    }
+
+    .nav-toggle {
+        display: block;
+    }
+
+    /* navlänkar rullar ut under knappen */
+    .nav-links {
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+        overflow: hidden;
+        max-height: 0;
+        /* dold som standard */
+        transition: max-height .25s ease;
+        padding: 0;
+    }
+
+    .nav-links.is-open {
+        max-height: 400px;
+        /* plats för alla länkar */
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    /* Intro som en kolumn i mobil */
+    .intro {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .intro-image {
+        order: 2;
+    }
+
+    .intro-text {
+        order: 1;
+    }
+}
+
+/* Boka formulär */
+
+.form-card {
+    max-width: 920px;
+    margin: 40px auto;
+}
+
+.form-card h1 {
+    margin: 0 0 16px;
+    color: #fff;
+    background: var(--c-primary);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 24px;
+    text-align: center;
+}
+
+/* Grid 2 kol på desktop, 1 kol i mobil */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 22px;
+}
+
+/* Etiketter + fält */
+.form-field label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    border: 1px solid rgba(0, 0, 0, .15);
+    background: #f5f7f8;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font: inherit;
+    color: var(--c-text);
+}
+
+.form-span {
+    grid-column: 1 / -1;
+}
+
+/* Knapp */
+.btn {
+
+    background: var(--c-primary);
+    color: #fff;
+    border: 0;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn:hover {
+    filter: brightness(0.95);
+}
+
+.btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/*  Mobil */
+@media (max-width: 900px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .form-span {
+        grid-column: auto;
+    }
+}
+
+/* Matsedel */
+.menu-simple h1 {
+    margin: 0 0 16px;
+    color: #fff;
+    background: var(--c-primary);
+    padding: 10px 14px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 22px;
+}
+
+.menu-simple h2 {
+    margin-top: 24px;
+    font-size: 18px;
+    color: var(--c-primary);
+    border-bottom: 2px solid var(--c-primary);
+    display: inline-block;
+    padding-bottom: 4px;
+}
+
+.menu-simple p {
+    margin: 10px 0 0;
+    line-height: 1.7;
+}
